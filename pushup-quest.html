@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pushup Guide - From Beginner to Advanced</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Special Elite', 'Courier New', monospace;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        .container {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border: 1px solid #333;
+        }
+        h1 {
+            color: #9b30ff;
+            text-align: center;
+            border-bottom: 3px solid #e91e90;
+            padding-bottom: 10px;
+            font-size: 2.2em;
+            -webkit-text-stroke: 3px black;
+            paint-order: stroke fill;
+        }
+        h2 {
+            color: #e91e90;
+            margin-top: 30px;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .beginner { background-color: #e91e90; }
+        .intermediate { background-color: #FF9800; }
+        .advanced { background-color: #F44336; }
+        .exercise {
+            background: #2a2a2a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #e91e90;
+            border: 1px solid #404040;
+            transition: all 0.3s ease;
+        }
+        .exercise h3 {
+            color: #e91e90;
+            -webkit-text-stroke: 1px black;
+            paint-order: stroke fill;
+        }
+        .exercise.completed {
+            background: #1a3a1a;
+            border-left-color: #4CAF50;
+            opacity: 0.8;
+        }
+        .exercise.completed h3 {
+            text-decoration: line-through;
+            color: #b0b0b0;
+            -webkit-text-stroke: 0px;
+        }
+        .muscle-groups {
+            background: #3a1a2a;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid #e91e90;
+        }
+        .muscle-groups strong {
+            color: #f06cc2;
+        }
+        .progress-section {
+            background: #2a2a2a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #e91e90;
+            text-align: center;
+        }
+        .progress-bar {
+            background: #404040;
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #e91e90, #f06cc2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .exercise-checkbox {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: #e91e90;
+        }
+        .set-tracking {
+            margin: 15px 0;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+            border: 1px solid #555;
+        }
+        .set-checkbox {
+            margin: 0 5px;
+            accent-color: #e91e90;
+        }
+        .reset-btn {
+            background: #F44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            transition: background 0.3s ease;
+        }
+        .reset-btn:hover {
+            background: #d32f2f;
+        }
+        .session-reset-btn {
+            background: #FF9800;
+        }
+        .session-reset-btn:hover {
+            background: #e68a00;
+        }
+        ul {
+            margin: 5px 0;
+        }
+        li {
+            margin: 5px 0;
+            color: #e0e0e0;
+        }
+        .exercise-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: 1px solid #404040;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            background: #2a2a2a;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #e91e90;
+            text-align: center;
+        }
+        .level-badge {
+            font-size: 1.8em;
+            color: #e91e90;
+            margin-bottom: 10px;
+            -webkit-text-stroke: 1px black;
+            paint-order: stroke fill;
+        }
+        .level-title {
+            font-size: 1.1em;
+            color: #f06cc2;
+            margin-bottom: 15px;
+        }
+        .xp-bar-container {
+            background: #404040;
+            border-radius: 12px;
+            height: 24px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .xp-bar-fill {
+            background: linear-gradient(90deg, #e91e90, #f06cc2, #e91e90);
+            background-size: 200% 100%;
+            height: 100%;
+            width: 0%;
+            transition: width 0.6s ease;
+            animation: xpShimmer 2s linear infinite;
+            border-radius: 12px;
+        }
+        @keyframes xpShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .xp-text {
+            color: #f06cc2;
+            font-size: 0.95em;
+            margin: 5px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .stat-box {
+            background: #1e1e1e;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #555;
+        }
+        .stat-box .stat-value {
+            font-size: 1.5em;
+            color: #e91e90;
+        }
+        .stat-box .stat-label {
+            font-size: 0.8em;
+            color: #b0b0b0;
+        }
+
+        /* Rep Counter */
+        .rep-counter {
+            margin: 10px 0;
+            padding: 10px;
+            background: #333;
+            border-radius: 5px;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .rep-counter label {
+            color: #f06cc2;
+            margin-right: 5px;
+        }
+        .rep-input-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .rep-btn {
+            background: #e91e90;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rep-btn:hover { background: #f06cc2; }
+        .rep-input {
+            width: 55px;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #1e1e1e;
+            color: #fff;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            font-size: 1em;
+        }
+        .log-btn {
+            background: #e91e90;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            transition: background 0.3s ease;
+        }
+        .log-btn:hover { background: #f06cc2; }
+        .all-time-reps {
+            color: #f06cc2;
+            font-size: 0.9em;
+            margin-left: auto;
+        }
+
+        /* Level Up Animation */
+        .level-up-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .level-up-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        .level-up-card {
+            background: #1e1e1e;
+            border: 3px solid #e91e90;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            animation: levelUpPop 0.5s ease;
+            max-width: 350px;
+        }
+        .level-up-card h2 {
+            color: #e91e90;
+            font-size: 2em;
+            margin: 0 0 10px 0;
+            -webkit-text-stroke: 2px black;
+            paint-order: stroke fill;
+        }
+        .level-up-card .new-level {
+            font-size: 3em;
+            color: #f06cc2;
+            margin: 10px 0;
+        }
+        .level-up-card .new-title {
+            font-size: 1.3em;
+            color: #e91e90;
+            margin-bottom: 20px;
+        }
+        .level-up-card button {
+            background: #e91e90;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            font-size: 1.1em;
+        }
+        .level-up-card button:hover { background: #f06cc2; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes levelUpPop {
+            0% { transform: scale(0.3); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complete Pushup Guide</h1>
+        <p><em>Progressive pushup exercises from easiest to hardest, with targeted muscle groups</em></p>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard">
+            <div class="level-badge" id="level-badge">LVL 1</div>
+            <div class="level-title" id="level-title">Pushup Rookie</div>
+            <div class="xp-bar-container">
+                <div class="xp-bar-fill" id="xp-bar-fill"></div>
+            </div>
+            <div class="xp-text" id="xp-text">0 / 100 XP</div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-tier">BEGINNER</div>
+                    <div class="stat-label">Current Tier</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-sessions">0</div>
+                    <div class="stat-label">Sessions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-streak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="stat-total-reps">0</div>
+                    <div class="stat-label">All-Time Pushups</div>
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <span id="progress-text" style="color: #b0b0b0;">0 of 11 exercises completed</span>
+            </div>
+            <button class="reset-btn session-reset-btn" onclick="resetSession()">Reset Session</button>
+            <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+        </div>
+
+        <h2>Beginner Level</h2>
+
+        <div class="exercise" data-exercise="1">
+            <div class="difficulty beginner">BEGINNER</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex1" onchange="toggleExercise(1)">1. Wall Pushups</h3>
+            <img src="wall-pushup.png" alt="Wall Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals), Front shoulders (anterior deltoids)<br>
+                <strong>Secondary Muscles:</strong> Triceps, Core stabilizers
+            </div>
+            <p><strong>How to:</strong> Stand arm's length from a wall. Place palms flat against wall at shoulder height. Lean in and push back.</p>
+            <p><strong>Reps:</strong> 10-15 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(1, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-1" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(1, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(1)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-1">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="1" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="1" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="1" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="2">
+            <div class="difficulty beginner">BEGINNER</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex2" onchange="toggleExercise(2)">2. Incline Pushups</h3>
+            <img src="incline-pushup.png" alt="Incline Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals), Front shoulders (anterior deltoids)<br>
+                <strong>Secondary Muscles:</strong> Triceps, Core, Serratus anterior
+            </div>
+            <p><strong>How to:</strong> Place hands on an elevated surface (bench, step, couch). Lower chest to surface and push back up.</p>
+            <p><strong>Reps:</strong> 8-12 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(2, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-2" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(2, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(2)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-2">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="2" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="2" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="2" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="3">
+            <div class="difficulty beginner">BEGINNER</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex3" onchange="toggleExercise(3)">3. Knee Pushups</h3>
+            <img src="knee-pushup.png" alt="Knee Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals), Front shoulders (anterior deltoids)<br>
+                <strong>Secondary Muscles:</strong> Triceps, Core, Upper back
+            </div>
+            <p><strong>How to:</strong> Start in plank position but drop to knees. Keep straight line from knees to head. Lower chest and push back up.</p>
+            <p><strong>Reps:</strong> 6-10 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(3, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-3" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(3, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(3)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-3">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="3" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="3" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="3" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <h2>Intermediate Level</h2>
+
+        <div class="exercise" data-exercise="4">
+            <div class="difficulty intermediate">INTERMEDIATE</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex4" onchange="toggleExercise(4)">4. Standard Pushups</h3>
+            <img src="standard-pushup.png" alt="Standard Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals), Front shoulders (anterior deltoids), Triceps<br>
+                <strong>Secondary Muscles:</strong> Core, Upper back, Serratus anterior
+            </div>
+            <p><strong>How to:</strong> Start in plank position. Lower body until chest nearly touches ground. Push back to starting position.</p>
+            <p><strong>Reps:</strong> 8-15 reps, 3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(4, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-4" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(4, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(4)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-4">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="4" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="4" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="4" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="5">
+            <div class="difficulty intermediate">INTERMEDIATE</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex5" onchange="toggleExercise(5)">5. Wide Grip Pushups</h3>
+            <img src="wide-grip-pushup.png" alt="Wide Grip Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals - outer portion), Front shoulders<br>
+                <strong>Secondary Muscles:</strong> Triceps, Core, Serratus anterior
+            </div>
+            <p><strong>How to:</strong> Standard pushup but hands placed wider than shoulder-width apart.</p>
+            <p><strong>Reps:</strong> 6-12 reps, 3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(5, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-5" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(5, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(5)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-5">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="5" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="5" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="5" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="6">
+            <div class="difficulty intermediate">INTERMEDIATE</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex6" onchange="toggleExercise(6)">6. Diamond Pushups</h3>
+            <img src="diamond-pushup.png" alt="Diamond Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Triceps, Inner chest (pectorals)<br>
+                <strong>Secondary Muscles:</strong> Front shoulders, Core, Upper back
+            </div>
+            <p><strong>How to:</strong> Form diamond shape with hands by touching thumbs and index fingers together. Perform pushup.</p>
+            <p><strong>Reps:</strong> 5-10 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(6, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-6" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(6, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(6)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-6">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="6" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="6" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="6" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="7">
+            <div class="difficulty intermediate">INTERMEDIATE</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex7" onchange="toggleExercise(7)">7. Decline Pushups</h3>
+            <img src="decline-pushup.png" alt="Decline Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Upper chest (pectorals), Front shoulders (anterior deltoids)<br>
+                <strong>Secondary Muscles:</strong> Triceps, Core, Upper back
+            </div>
+            <p><strong>How to:</strong> Place feet on elevated surface, hands on ground. Perform pushup with feet higher than hands.</p>
+            <p><strong>Reps:</strong> 6-12 reps, 3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(7, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-7" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(7, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(7)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-7">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="7" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="7" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="7" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <h2>Advanced Level</h2>
+
+        <div class="exercise" data-exercise="8">
+            <div class="difficulty advanced">ADVANCED</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex8" onchange="toggleExercise(8)">8. Pike Pushups</h3>
+            <img src="pike-pushup.png" alt="Pike Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Shoulders (deltoids - all heads), Upper chest<br>
+                <strong>Secondary Muscles:</strong> Triceps, Upper back, Core
+            </div>
+            <p><strong>How to:</strong> Start in downward dog position. Lower head toward ground by bending arms. Push back up.</p>
+            <p><strong>Reps:</strong> 5-10 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(8, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-8" value="10" min="0">
+                    <button class="rep-btn" onclick="adjustReps(8, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(8)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-8">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="8" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="8" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="8" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="9">
+            <div class="difficulty advanced">ADVANCED</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex9" onchange="toggleExercise(9)">9. Single Arm Pushups</h3>
+            <img src="single-arm-pushup.png" alt="Single Arm Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Chest (pectorals), Front shoulders, Triceps<br>
+                <strong>Secondary Muscles:</strong> Core (intense stabilization), Back, Obliques
+            </div>
+            <p><strong>How to:</strong> Perform pushup with one hand behind back or extended to side. Requires significant strength and balance.</p>
+            <p><strong>Reps:</strong> 3-8 reps per arm, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(9, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-9" value="5" min="0">
+                    <button class="rep-btn" onclick="adjustReps(9, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(9)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-9">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="9" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="9" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="9" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="10">
+            <div class="difficulty advanced">ADVANCED</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex10" onchange="toggleExercise(10)">10. Handstand Pushups</h3>
+            <img src="handstand-pushup.png" alt="Handstand Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Shoulders (deltoids - all heads), Upper chest<br>
+                <strong>Secondary Muscles:</strong> Triceps, Upper back, Core (intense stabilization)
+            </div>
+            <p><strong>How to:</strong> Perform handstand against wall. Lower head toward ground and push back up. Requires significant upper body strength.</p>
+            <p><strong>Reps:</strong> 3-6 reps, 2-3 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(10, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-10" value="5" min="0">
+                    <button class="rep-btn" onclick="adjustReps(10, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(10)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-10">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="10" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="10" data-set="2"> Set 2</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="10" data-set="3"> Set 3</label>
+            </div>
+        </div>
+
+        <div class="exercise" data-exercise="11">
+            <div class="difficulty advanced">ADVANCED</div>
+            <h3><input type="checkbox" class="exercise-checkbox" id="ex11" onchange="toggleExercise(11)">11. Planche Pushups</h3>
+            <img src="planche-pushup.png" alt="Planche Pushup Demonstration" class="exercise-image">
+            <div class="muscle-groups">
+                <strong>Primary Muscles:</strong> Front shoulders (anterior deltoids), Chest, Triceps<br>
+                <strong>Secondary Muscles:</strong> Core (maximum engagement), Back, Wrists, Forearms
+            </div>
+            <p><strong>How to:</strong> Balance body horizontally with only hands touching ground. Perform pushup while maintaining balance. Extremely advanced.</p>
+            <p><strong>Reps:</strong> 1-5 reps, 1-2 sets</p>
+            <div class="rep-counter">
+                <label>Reps:</label>
+                <div class="rep-input-group">
+                    <button class="rep-btn" onclick="adjustReps(11, -1)">-</button>
+                    <input type="number" class="rep-input" id="rep-input-11" value="3" min="0">
+                    <button class="rep-btn" onclick="adjustReps(11, 1)">+</button>
+                </div>
+                <button class="log-btn" onclick="logReps(11)">Log Reps</button>
+                <span class="all-time-reps" id="all-time-11">Total: 0</span>
+            </div>
+            <div class="set-tracking">
+                <strong>Sets completed:</strong>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="11" data-set="1"> Set 1</label>
+                <label><input type="checkbox" class="set-checkbox" data-exercise="11" data-set="2"> Set 2</label>
+            </div>
+        </div>
+
+        <h2>Tips for Progression</h2>
+        <ul>
+            <li><strong>Start where you can complete 8-12 clean reps</strong></li>
+            <li><strong>Focus on form over quantity</strong></li>
+            <li><strong>Progress gradually</strong> - move to next level when you can complete 15+ reps easily</li>
+            <li><strong>Rest 48-72 hours</strong> between pushup workouts</li>
+            <li><strong>Warm up</strong> with arm circles and light stretching</li>
+            <li><strong>Breathe properly</strong> - inhale down, exhale up</li>
+        </ul>
+
+        <p style="text-align: center; margin-top: 30px; color: #b0b0b0;">
+            <em>Remember: Consistency beats intensity. Start with your current level and progress gradually!</em>
+        </p>
+    </div>
+
+    <!-- Level Up Overlay -->
+    <div class="level-up-overlay" id="level-up-overlay">
+        <div class="level-up-card">
+            <h2>LEVEL UP!</h2>
+            <div class="new-level" id="level-up-number"></div>
+            <div class="new-title" id="level-up-title"></div>
+            <button onclick="dismissLevelUp()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // RPG Level Thresholds
+        const LEVEL_THRESHOLDS = [
+            { level: 1,  xp: 0,     title: 'Pushup Rookie' },
+            { level: 2,  xp: 100,   title: 'Pushup Beginner' },
+            { level: 3,  xp: 250,   title: 'Pushup Trainee' },
+            { level: 4,  xp: 500,   title: 'Pushup Regular' },
+            { level: 5,  xp: 800,   title: 'Pushup Fighter' },
+            { level: 6,  xp: 1200,  title: 'Pushup Warrior' },
+            { level: 7,  xp: 1800,  title: 'Pushup Veteran' },
+            { level: 8,  xp: 2500,  title: 'Pushup Elite' },
+            { level: 9,  xp: 3500,  title: 'Pushup Champion' },
+            { level: 10, xp: 5000,  title: 'Pushup Legend' },
+            { level: 11, xp: 7000,  title: 'Pushup Titan' },
+            { level: 12, xp: 10000, title: 'Pushup God' },
+        ];
+
+        // Exercise tier mapping: exercises 1-3 = Beginner, 4-7 = Intermediate, 8-11 = Advanced
+        const EXERCISE_TIERS = {
+            1: 'BEGINNER', 2: 'BEGINNER', 3: 'BEGINNER',
+            4: 'INTERMEDIATE', 5: 'INTERMEDIATE', 6: 'INTERMEDIATE', 7: 'INTERMEDIATE',
+            8: 'ADVANCED', 9: 'ADVANCED', 10: 'ADVANCED', 11: 'ADVANCED'
+        };
+
+        // State
+        let totalXP = 0;
+        let currentLevel = 1;
+        let totalSessions = 0;
+        let currentStreak = 0;
+        let lastSessionDate = '';
+        let allTimeCounts = {};
+        let sessionLog = [];
+
+        // Track which sets have already awarded XP this page load
+        let setsAwarded = {};
+
+        function getTodayString() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function getYesterdayString() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function calculateLevel(xp) {
+            let lvl = 1;
+            for (let i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
+                if (xp >= LEVEL_THRESHOLDS[i].xp) {
+                    lvl = LEVEL_THRESHOLDS[i].level;
+                    break;
+                }
+            }
+            return lvl;
+        }
+
+        function getLevelTitle(level) {
+            const entry = LEVEL_THRESHOLDS.find(t => t.level === level);
+            return entry ? entry.title : 'Pushup Rookie';
+        }
+
+        function getXPForLevel(level) {
+            const entry = LEVEL_THRESHOLDS.find(t => t.level === level);
+            return entry ? entry.xp : 0;
+        }
+
+        function getNextLevelXP(level) {
+            const next = LEVEL_THRESHOLDS.find(t => t.level === level + 1);
+            return next ? next.xp : null;
+        }
+
+        function awardXP(amount) {
+            const oldLevel = currentLevel;
+            totalXP += amount;
+            currentLevel = calculateLevel(totalXP);
+            saveRPGData();
+            updateDashboard();
+
+            if (currentLevel > oldLevel) {
+                levelUpAnimation(currentLevel);
+            }
+        }
+
+        function levelUpAnimation(newLevel) {
+            document.getElementById('level-up-number').textContent = 'LVL ' + newLevel;
+            document.getElementById('level-up-title').textContent = getLevelTitle(newLevel);
+            document.getElementById('level-up-overlay').classList.add('active');
+        }
+
+        function dismissLevelUp() {
+            document.getElementById('level-up-overlay').classList.remove('active');
+        }
+
+        function getCurrentTier() {
+            const exerciseProgress = JSON.parse(localStorage.getItem('pushupProgress') || '{}');
+            let highestTier = 'BEGINNER';
+            for (let i = 11; i >= 1; i--) {
+                if (exerciseProgress[i]) {
+                    highestTier = EXERCISE_TIERS[i];
+                    break;
+                }
+            }
+            return highestTier;
+        }
+
+        function updateDashboard() {
+            // Level badge
+            document.getElementById('level-badge').textContent = 'LVL ' + currentLevel;
+            document.getElementById('level-title').textContent = getLevelTitle(currentLevel);
+
+            // XP bar
+            const currentLevelXP = getXPForLevel(currentLevel);
+            const nextLevelXP = getNextLevelXP(currentLevel);
+            const xpBar = document.getElementById('xp-bar-fill');
+            const xpText = document.getElementById('xp-text');
+
+            if (nextLevelXP !== null) {
+                const progress = (totalXP - currentLevelXP) / (nextLevelXP - currentLevelXP);
+                xpBar.style.width = Math.min(progress * 100, 100) + '%';
+                xpText.textContent = totalXP + ' / ' + nextLevelXP + ' XP';
+            } else {
+                xpBar.style.width = '100%';
+                xpText.textContent = totalXP + ' XP (MAX LEVEL)';
+            }
+
+            // Tier
+            document.getElementById('stat-tier').textContent = getCurrentTier();
+
+            // Sessions & streak
+            document.getElementById('stat-sessions').textContent = totalSessions;
+            document.getElementById('stat-streak').textContent = currentStreak;
+
+            // All-time total
+            let grandTotal = 0;
+            for (const key in allTimeCounts) {
+                grandTotal += allTimeCounts[key];
+            }
+            document.getElementById('stat-total-reps').textContent = grandTotal;
+
+            // Per-exercise all-time displays
+            for (let i = 1; i <= 11; i++) {
+                const el = document.getElementById('all-time-' + i);
+                if (el) {
+                    el.textContent = 'Total: ' + (allTimeCounts[i] || 0);
+                }
+            }
+
+            // Exercise progress text
+            updateProgress();
+        }
+
+        function checkNewSession() {
+            const today = getTodayString();
+            if (lastSessionDate !== today) {
+                totalSessions++;
+                if (lastSessionDate === getYesterdayString()) {
+                    currentStreak++;
+                } else if (lastSessionDate === '') {
+                    currentStreak = 1;
+                } else {
+                    currentStreak = 1;
+                }
+                lastSessionDate = today;
+                awardXP(50); // session bonus
+                saveRPGData();
+            }
+        }
+
+        function adjustReps(exerciseId, delta) {
+            const input = document.getElementById('rep-input-' + exerciseId);
+            let val = parseInt(input.value) || 0;
+            val = Math.max(0, val + delta);
+            input.value = val;
+        }
+
+        function logReps(exerciseId) {
+            const input = document.getElementById('rep-input-' + exerciseId);
+            const reps = parseInt(input.value) || 0;
+            if (reps <= 0) return;
+
+            allTimeCounts[exerciseId] = (allTimeCounts[exerciseId] || 0) + reps;
+            awardXP(10); // XP for logging reps
+            saveRPGData();
+            updateDashboard();
+        }
+
+        function saveRPGData() {
+            localStorage.setItem('pushupXP', JSON.stringify(totalXP));
+            localStorage.setItem('pushupLevel', JSON.stringify(currentLevel));
+            localStorage.setItem('pushupSessions', JSON.stringify(totalSessions));
+            localStorage.setItem('pushupStreak', JSON.stringify(currentStreak));
+            localStorage.setItem('lastSessionDate', lastSessionDate);
+            localStorage.setItem('pushupAllTimeCounts', JSON.stringify(allTimeCounts));
+            localStorage.setItem('pushupSessionLog', JSON.stringify(sessionLog));
+        }
+
+        function loadRPGData() {
+            totalXP = JSON.parse(localStorage.getItem('pushupXP') || '0');
+            currentLevel = JSON.parse(localStorage.getItem('pushupLevel') || '1');
+            totalSessions = JSON.parse(localStorage.getItem('pushupSessions') || '0');
+            currentStreak = JSON.parse(localStorage.getItem('pushupStreak') || '0');
+            lastSessionDate = localStorage.getItem('lastSessionDate') || '';
+            allTimeCounts = JSON.parse(localStorage.getItem('pushupAllTimeCounts') || '{}');
+            sessionLog = JSON.parse(localStorage.getItem('pushupSessionLog') || '[]');
+
+            // Recalculate level from XP in case of data mismatch
+            currentLevel = calculateLevel(totalXP);
+        }
+
+        function initRPGSystem() {
+            loadRPGData();
+            checkNewSession();
+            updateDashboard();
+        }
+
+        // ---- Original progress system (kept for backward compat) ----
+
+        function loadProgress() {
+            const exerciseProgress = JSON.parse(localStorage.getItem('pushupProgress') || '{}');
+            const setProgress = JSON.parse(localStorage.getItem('pushupSets') || '{}');
+
+            Object.keys(exerciseProgress).forEach(exId => {
+                const checkbox = document.getElementById('ex' + exId);
+                if (checkbox) {
+                    checkbox.checked = exerciseProgress[exId];
+                    toggleExerciseVisual(exId, exerciseProgress[exId]);
+                }
+            });
+
+            Object.keys(setProgress).forEach(key => {
+                const parts = key.split('-');
+                const checkbox = document.querySelector('[data-exercise="' + parts[0] + '"][data-set="' + parts[1] + '"]');
+                if (checkbox) {
+                    checkbox.checked = setProgress[key];
+                    if (setProgress[key]) {
+                        setsAwarded[key] = true; // Mark already-checked sets so we don't re-award XP
+                    }
+                }
+            });
+
+            updateProgress();
+        }
+
+        function saveProgress() {
+            const exerciseProgress = {};
+            const setProgress = {};
+
+            for (let i = 1; i <= 11; i++) {
+                const checkbox = document.getElementById('ex' + i);
+                if (checkbox) {
+                    exerciseProgress[i] = checkbox.checked;
+                }
+            }
+
+            document.querySelectorAll('.set-checkbox').forEach(checkbox => {
+                const exercise = checkbox.dataset.exercise;
+                const set = checkbox.dataset.set;
+                const key = exercise + '-' + set;
+                setProgress[key] = checkbox.checked;
+            });
+
+            localStorage.setItem('pushupProgress', JSON.stringify(exerciseProgress));
+            localStorage.setItem('pushupSets', JSON.stringify(setProgress));
+        }
+
+        function toggleExercise(exerciseId) {
+            const checkbox = document.getElementById('ex' + exerciseId);
+            const isCompleted = checkbox.checked;
+
+            toggleExerciseVisual(exerciseId, isCompleted);
+
+            if (isCompleted) {
+                const setCheckboxes = document.querySelectorAll('[data-exercise="' + exerciseId + '"].set-checkbox');
+                setCheckboxes.forEach(setCheckbox => {
+                    const setKey = exerciseId + '-' + setCheckbox.dataset.set;
+                    if (!setCheckbox.checked) {
+                        setCheckbox.checked = true;
+                        if (!setsAwarded[setKey]) {
+                            setsAwarded[setKey] = true;
+                            awardXP(10);
+                        }
+                    }
+                });
+                // Exercise completion bonus
+                awardXP(25);
+            }
+
+            saveProgress();
+            updateProgress();
+            updateDashboard();
+        }
+
+        function toggleExerciseVisual(exerciseId, isCompleted) {
+            const exercise = document.querySelector('.exercise[data-exercise="' + exerciseId + '"]');
+            if (exercise) {
+                if (isCompleted) {
+                    exercise.classList.add('completed');
+                } else {
+                    exercise.classList.remove('completed');
+                }
+            }
+        }
+
+        function updateProgress() {
+            let completedCount = 0;
+            const totalExercises = 11;
+
+            for (let i = 1; i <= totalExercises; i++) {
+                const checkbox = document.getElementById('ex' + i);
+                if (checkbox && checkbox.checked) {
+                    completedCount++;
+                }
+            }
+
+            const progressText = document.getElementById('progress-text');
+            if (progressText) {
+                progressText.textContent = completedCount + ' of ' + totalExercises + ' exercises completed';
+            }
+        }
+
+        function resetSession() {
+            if (confirm('Reset this session? Your XP, level, all-time reps, and streak will be kept.')) {
+                // Clear exercise and set checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+
+                document.querySelectorAll('.exercise').forEach(exercise => {
+                    exercise.classList.remove('completed');
+                });
+
+                // Clear session-level localStorage
+                localStorage.removeItem('pushupProgress');
+                localStorage.removeItem('pushupSets');
+                setsAwarded = {};
+
+                updateDashboard();
+            }
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset ALL progress including XP, level, and stats? This cannot be undone.')) {
+                localStorage.removeItem('pushupProgress');
+                localStorage.removeItem('pushupSets');
+                localStorage.removeItem('pushupXP');
+                localStorage.removeItem('pushupLevel');
+                localStorage.removeItem('pushupSessions');
+                localStorage.removeItem('pushupStreak');
+                localStorage.removeItem('lastSessionDate');
+                localStorage.removeItem('pushupAllTimeCounts');
+                localStorage.removeItem('pushupSessionLog');
+
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+
+                document.querySelectorAll('.exercise').forEach(exercise => {
+                    exercise.classList.remove('completed');
+                });
+
+                totalXP = 0;
+                currentLevel = 1;
+                totalSessions = 0;
+                currentStreak = 0;
+                lastSessionDate = '';
+                allTimeCounts = {};
+                sessionLog = [];
+                setsAwarded = {};
+
+                updateDashboard();
+            }
+        }
+
+        // Handle set checkbox changes
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('set-checkbox')) {
+                const exerciseId = e.target.dataset.exercise;
+                const setKey = exerciseId + '-' + e.target.dataset.set;
+
+                // Award XP for newly checked sets
+                if (e.target.checked && !setsAwarded[setKey]) {
+                    setsAwarded[setKey] = true;
+                    awardXP(10);
+                }
+
+                saveProgress();
+
+                // Check if all sets for an exercise are completed
+                const allSets = document.querySelectorAll('[data-exercise="' + exerciseId + '"].set-checkbox');
+                const completedSets = document.querySelectorAll('[data-exercise="' + exerciseId + '"].set-checkbox:checked');
+
+                if (allSets.length === completedSets.length && allSets.length > 0) {
+                    const exerciseCheckbox = document.getElementById('ex' + exerciseId);
+                    if (exerciseCheckbox && !exerciseCheckbox.checked) {
+                        exerciseCheckbox.checked = true;
+                        toggleExerciseVisual(exerciseId, true);
+                        awardXP(25); // exercise completion bonus
+                        saveProgress();
+                        updateProgress();
+                    }
+                }
+
+                if (completedSets.length < allSets.length) {
+                    const exerciseCheckbox = document.getElementById('ex' + exerciseId);
+                    if (exerciseCheckbox && exerciseCheckbox.checked) {
+                        exerciseCheckbox.checked = false;
+                        toggleExerciseVisual(exerciseId, false);
+                        saveProgress();
+                        updateProgress();
+                    }
+                }
+
+                updateDashboard();
+            }
+        });
+
+        // Initialize everything on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            initRPGSystem();
+        });
+    </script>
+</body>
+</html>
